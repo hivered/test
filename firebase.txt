@@ -1,0 +1,10 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyDKZZdRAYJ80DZXQQUS3g76nWEKEpNYgpo",
+  authDomain: "academia-arandu.firebaseapp.com",
+  databaseURL: "https://academia-arandu-default-rtdb.firebaseio.com",
+  projectId: "academia-arandu",
+  storageBucket: "academia-arandu.firebasestorage.app",
+  messagingSenderId: "821207475498",
+  appId: "1:821207475498:web:d16e0a26f3cc597e082a53",
+  measurementId: "G-KC4G3YCK0D"
+};

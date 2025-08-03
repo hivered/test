@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academia Arandu Fit - Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --sidebar-width: 280px;
+        }
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: margin-left 0.3s;
+            margin: 0;
+        }
+        #sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+            color: white;
+        }
+        #sidebar.open {
+            width: var(--sidebar-width);
+        }
+        #sidebar .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #sidebar .sidebar-header h3 {
+            color: white;
+            margin-bottom: 0;
+        }
+        #sidebar .sidebar-menu a {
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 16px;
+            color: #ddd;
+            display: block;
+            transition: 0.2s;
+        }
+        #sidebar .sidebar-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        #sidebar .sidebar-menu a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        #sidebar .logout-btn {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            padding: 10px 20px;
+            text-align: left;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+        }
+        #sidebar .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        #main-content {
+            margin-left: 0;
+            transition: margin-left 0.3s;
+            padding: 0;
+            height: 100vh;
+        }
+        .sidebar-open #main-content {
+            margin-left: var(--sidebar-width);
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        .sidebar-open .overlay {
+            display: block;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            width: 100%;
+            padding: 10px;
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo h2 {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        
+        /* --- NOVOS ESTILOS --- */
+        #openBtn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1001; /* Acima do overlay e do iframe */
+            display: none; /* Começa escondido */
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h3 id="loggedUserName">Usuário</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" onclick="loadPage('criar-treino.html')"><i class="fas fa-dumbbell"></i> Criar Treino</a>
+            <a href="#" onclick="loadPage('treinos-alunos.html')"><i class="fas fa-users"></i> Treinos dos Alunos</a>
+            <a href="#" onclick="loadPage('cadastrar-alunos.html')"><i class="fas fa-user-plus"></i> Cadastrar Alunos</a>
+            <a href="#" onclick="loadPage('gerenciar-exercicios.html')"><i class="fas fa-list"></i> Gerenciar Exercícios</a>
+        </div>
+        <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sair</button>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div id="main-content">
+        <button id="openBtn" class="btn btn-dark">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="container" id="loginContainer">
+            <div class="login-container">
+                <div class="logo">
+                    <h2>Academia Arandu Fit</h2>
+                </div>
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nome de Usuário</label>
+                        <input type="text" class="form-control" id="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+            </div>
+        </div>
+
+        <iframe id="contentFrame" src="" style="display: none;"></iframe>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <script>
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDKZZdRAYJ80DZXQQUS3g76nWEKEpNYgpo",
+            authDomain: "academia-arandu.firebaseapp.com",
+            databaseURL: "https://academia-arandu-default-rtdb.firebaseio.com",
+            projectId: "academia-arandu",
+            storageBucket: "academia-arandu.appspot.com",
+            messagingSenderId: "821207475498",
+            appId: "1:821207475498:web:d16e0a26f3cc597e082a53",
+            measurementId: "G-KC4G3YCK0D"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const usersRef = database.ref('users');
+        let loggedInUser = null;
+        
+        const openBtn = document.getElementById('openBtn');
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            Swal.fire({
+                title: 'Autenticando...',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            usersRef.once('value', (snapshot) => {
+                const users = snapshot.val();
+                let authenticated = false;
+                let userData = null;
+
+                for (const key in users) {
+                    if (users[key].username === username && users[key].password === password) {
+                        authenticated = true;
+                        userData = users[key];
+                        break;
+                    }
+                }
+
+                Swal.close();
+
+                if (authenticated) {
+                    loggedInUser = { username, data: userData };
+                    document.getElementById('loggedUserName').textContent = username;
+                    Swal.fire({
+                        title: 'Login bem-sucedido!',
+                        text: `Bem-vindo, ${username}!`,
+                        icon: 'success'
+                    }).then(() => {
+                        document.getElementById('loginContainer').style.display = 'none';
+                        document.getElementById('contentFrame').style.display = 'block';
+                        openSidebar(); // Abre o menu ao logar
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Erro',
+                        text: 'Usuário ou senha incorretos!',
+                        icon: 'error'
+                    });
+                }
+            });
+        });
+
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.body.classList.add('sidebar-open');
+            openBtn.style.display = 'none';
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.body.classList.remove('sidebar-open');
+            // Só mostra o botão de abrir se o usuário estiver logado
+            if (loggedInUser) {
+                openBtn.style.display = 'block';
+            }
+        }
+
+        function loadPage(pageUrl) {
+            document.getElementById('contentFrame').src = pageUrl;
+            document.getElementById('contentFrame').style.display = 'block';
+            closeSidebar(); // Fecha o menu ao carregar uma página
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            Swal.fire({
+                title: 'Sair',
+                text: 'Deseja realmente sair?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sim',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    loggedInUser = null;
+                    closeSidebar();
+                    openBtn.style.display = 'none'; // Esconde o botão ao deslogar
+                    document.getElementById('loginContainer').style.display = 'block';
+                    document.getElementById('contentFrame').style.display = 'none';
+                    document.getElementById('loginForm').reset();
+                }
+            });
+        });
+
+        document.getElementById('overlay').addEventListener('click', closeSidebar);
+        openBtn.addEventListener('click', openSidebar); // Adiciona o evento ao botão
+    </script>
+</body>
+</html>
